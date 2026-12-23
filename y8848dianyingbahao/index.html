@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>y8848电影_高清在线观影平台_院线新片与经典片单</title>
+<meta name="description" content="y8848电影是专注高清在线观影的电影品牌官网，汇集院线新片、华语佳作与经典片单，支持多端流畅播放与智能片库筛选。">
+<meta name="keywords" content="y8848电影,高清在线观影,电影片单,院线新片,经典电影">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b4bb8;
+  --brand-2:#0e7c86;
+  --brand-deep:#141a2e;
+  --accent:#f0a32e;
+  --ink:#131722;
+  --ink-2:#3d4659;
+  --line:#e2e7f2;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(20,26,46,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-deep)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:800;letter-spacing:0;
+}
+.nav-links{display:flex;gap:.2rem;align-items:center}
+.nav-links a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#eaeffb;color:var(--brand)}
+.nav-links a.is-active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;width:44px;height:40px;border:1px solid var(--line);border-radius:11px;
+  background:#fff;color:var(--brand-deep);font-size:1.15rem;
+}
+.nav-toggle:hover{border-color:var(--brand)}
+.nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;flex-direction:column;align-items:stretch;gap:.25rem;
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    padding:.7rem 4vw 1rem;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .9rem;border-radius:10px}
+}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#10182f 0%,#1d2f6b 45%,#0e7c86 100%);
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(3rem,8vw,5.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(240,163,46,.28),transparent 42%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:1px;
+  padding:.32rem .85rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  margin-bottom:1.1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.05rem);letter-spacing:.5px}
+.hero h1 span{color:#ffcf72}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#dbe4fb;max-width:56ch;margin:1.1rem 0 1.7rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-size:.96rem;font-weight:600;border:1px solid transparent;
+  transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#22180a;box-shadow:0 8px 22px rgba(240,163,46,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(240,163,46,.45)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-stats{display:flex;gap:1.8rem;margin-top:2.1rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff}
+.hero-stats span{font-size:.84rem;color:#b9c6e8}
+.hero-visual{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 24px 60px rgba(4,8,20,.45);
+}
+.hero-visual img{aspect-ratio:16/11;object-fit:cover}
+
+/* 通用区块 */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.eyebrow{color:var(--brand-2);font-weight:700;font-size:.84rem;letter-spacing:1.5px;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.42rem,3vw,2.05rem);margin:.35rem 0 .6rem}
+.section-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 特色卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem 1.5rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,26,46,.14);border-color:#c9d6f5}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(135deg,#e8eefc,#dff5f6);color:var(--brand);margin-bottom:.9rem;
+}
+.card h3{font-size:1.07rem;margin-bottom:.45rem}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+
+/* 片库筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.6rem}
+.search-box{position:relative;flex:1 1 260px;min-width:200px}
+.search-box input{
+  width:100%;padding:.72rem 1rem .72rem 2.4rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,75,184,.14)}
+.search-box .mag{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:#93a0bd}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.9rem;color:var(--ink-2);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.result-note{font-size:.9rem;color:#6c7893;margin-bottom:1rem}
+.movie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.movie{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.movie:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(20,26,46,.15)}
+.movie .thumb{position:relative;overflow:hidden;aspect-ratio:16/10;background:#e8edf9}
+.movie .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.movie:hover .thumb img{transform:scale(1.06)}
+.movie .badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(11,18,38,.82);color:#fff;
+  font-size:.76rem;padding:.22rem .6rem;border-radius:999px;letter-spacing:.5px;
+}
+.movie .rate{
+  position:absolute;right:.7rem;bottom:.7rem;background:var(--accent);color:#22180a;
+  font-size:.8rem;font-weight:700;padding:.2rem .55rem;border-radius:8px;
+}
+.movie-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.movie-body h3{font-size:1.03rem}
+.movie-body p{font-size:.9rem;color:var(--ink-2);margin:0}
+.meta-row{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:#7a879f}
+.movie-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.3rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.36rem .8rem;
+  font-size:.84rem;color:var(--ink-2);transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.is-liked{background:#fdecec;border-color:#f3bcbc;color:#c0392b}
+.mini-btn.is-saved{background:#e8eefc;border-color:#b9c9f4;color:var(--brand)}
+.mini-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.empty{grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:#6c7893;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* 解析文章区 */
+.article-layout{display:grid;grid-template-columns:1.6fr .9fr;gap:2.2rem;align-items:start}
+.prose h3{font-size:1.15rem;margin:1.7rem 0 .55rem;color:var(--brand-deep)}
+.prose h3:first-child{margin-top:0}
+.prose p{color:var(--ink-2);margin:0 0 .95rem}
+.prose strong{color:var(--ink)}
+.aside-card{
+  background:linear-gradient(160deg,#101a34,#1c3572);color:#fff;border-radius:var(--radius);
+  padding:1.6rem 1.5rem;box-shadow:var(--shadow);position:sticky;top:88px;
+}
+.aside-card h3{font-size:1.05rem;margin-bottom:.7rem}
+.aside-card p{font-size:.9rem;color:#c8d4f2;margin:0 0 1rem}
+.aside-list li{font-size:.88rem;color:#dfe7fb;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:.6rem}
+.aside-list li:last-child{border-bottom:none}
+.aside-list b{color:#ffcf72;flex:none}
+
+/* 时间轴 */
+.timeline{position:relative;margin-left:.6rem;padding-left:1.6rem;border-left:2px solid var(--line)}
+.timeline-item{position:relative;padding:0 0 1.7rem}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item::before{
+  content:"";position:absolute;left:-2.02rem;top:.45rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline-item h3{font-size:1rem}
+.timeline-item .t-date{font-size:.8rem;color:var(--brand-2);font-weight:700;letter-spacing:.5px}
+.timeline-item p{font-size:.93rem;color:var(--ink-2);margin:.35rem 0 0}
+
+/* 数据条 */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.3rem;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(1.5rem,3.2vw,2rem);color:var(--brand);letter-spacing:.5px}
+.stat span{font-size:.88rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq{max-width:860px;margin-inline:auto;display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:none;padding:1.05rem 1.3rem;font-size:1rem;font-weight:600;
+  color:var(--brand-deep);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f4f7fe}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .sign{color:var(--brand);font-size:1.2rem;transition:transform .25s}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.1rem}
+.faq-a p{margin:0;font-size:.94rem;color:var(--ink-2)}
+
+/* 订阅 */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-deep),#1b3a86 60%,var(--brand-2));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,5vw,3rem);display:grid;
+  grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;box-shadow:0 22px 50px rgba(16,26,52,.28);
+}
+.cta-band h2{font-size:clamp(1.3rem,2.8vw,1.9rem);margin-bottom:.6rem}
+.cta-band p{color:#d6e0f8;font-size:.95rem;margin:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1 1 190px;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.94rem;
+}
+.cta-form input::placeholder{color:#c6d3f2}
+.cta-form input:focus{outline:none;border-color:#ffcf72;background:rgba(255,255,255,.2)}
+
+/* 页脚 */
+footer{background:#0e1526;color:#aebbd8;padding:3rem 0 1.5rem;margin-top:2.5rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:2rem}
+.foot-grid h4{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+.foot-grid a{font-size:.9rem;color:#aebbd8;transition:color .2s}
+.foot-grid a:hover{color:#ffcf72}
+.foot-grid li{padding:.26rem 0}
+.foot-brand p{font-size:.9rem;max-width:34ch}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;
+}
+
+/* 浮层 */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#131722;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 24px rgba(43,75,184,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.to-top:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .movie-grid{grid-template-columns:repeat(2,1fr)}
+  .article-layout{grid-template-columns:1fr}
+  .aside-card{position:static}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .grid-3{grid-template-columns:1fr}
+  .movie-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  body{font-size:.97rem}
+  .hero-stats{gap:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="y8848电影首页">
+      <span class="logo-mark" aria-hidden="true">y8848</span>
+      <span>y8848电影</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#library" class="is-active">片库</a>
+      <a href="#curation">选片理念</a>
+      <a href="#news">影讯</a>
+      <a href="#data">数据口碑</a>
+      <a href="#faq">常见问题</a>
+      <a href="#subscribe">订阅</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-tag">高清在线观影 · 多端同步 · 智能片单</span>
+        <h1>y8848电影：把好电影<span>放在你手边</span></h1>
+        <p class="lead">
+          y8848电影是一个面向华语观众的电影品牌官网与观影入口。我们以「看得清、找得到、看得下去」为标准，聚合院线新片、华语佳作、经典修复与独立影像，用剪辑师视角重做每一份片单，让你在打开页面的三十秒内就知道今晚该看什么。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入片库挑选</a>
+          <a class="btn btn-ghost" href="#curation">了解选片标准</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statMovies">1,268</b><span>部在架影片</span></div>
+          <div><b id="statLists">46</b><span>份主题片单</span></div>
+          <div><b id="statFans">92.4万</b><span>累计观影用户</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="y8848电影影院放映厅里亮起的银幕与观众席" loading="lazy" width="1000" height="688">
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="curation">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Selection Standards</span>
+        <h2>y8848电影的三条选片底线</h2>
+        <p>我们不做无限膨胀的片库，而是坚持人工复核、逐片建档。每一部进入 y8848电影的影片，都要经过清晰度、音轨、字幕与剪辑完整度四项检验。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <h3>画质优先，拒绝糊片</h3>
+          <p>1080P 起步，重点片单提供 4K 修复版本。上线前逐帧检查暗部噪点与压缩色块，确保夜景、雨戏与动作场面都保留层次，不会出现马赛克式糊屏。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">♪</div>
+          <h3>音轨与字幕同步</h3>
+          <p>中文字幕逐句校对，时间轴与对白误差控制在半帧以内。外语片提供双语对照，方言片保留原声并附注释字幕，让观看体验更接近影院。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◷</div>
+          <h3>片单有观点</h3>
+          <p>每份片单由编辑撰写导语，说明为什么把这些电影放在一起。主题片单、演员专题、类型回顾与导演序列并行，帮助你顺着一条线索看完整批作品。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Film Library</span>
+        <h2>y8848电影片库：按类型筛选与关键词检索</h2>
+        <p>输入片名、导演或关键词即可实时过滤，也可以点击下方标签快速切换。喜欢与收藏会即时记录在当前页面，方便你稍后继续挑选。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="mag" aria-hidden="true">⌕</span>
+          <label class="skip" for="movieSearch">搜索片名、导演或关键词</label>
+          <input id="movieSearch" type="search" placeholder="搜索片名、导演或关键词，例如：悬疑、修复" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="按类型筛选">
+          <button class="chip is-on" data-type="全部">全部</button>
+          <button class="chip" data-type="剧情">剧情</button>
+          <button class="chip" data-type="悬疑">悬疑</button>
+          <button class="chip" data-type="科幻">科幻</button>
+          <button class="chip" data-type="纪录片">纪录片</button>
+          <button class="chip" data-type="经典修复">经典修复</button>
+        </div>
+      </div>
+
+      <p class="result-note" id="resultNote" aria-live="polite">共 6 部影片，当前显示全部类型。</p>
+
+      <div class="movie-grid" id="movieGrid">
+        <article class="movie" data-type="悬疑" data-keywords="悬疑 长夜 剧组 上映 高口碑">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="y8848电影片单中悬疑片的长夜氛围剧照" loading="lazy" width="800" height="500">
+            <span class="badge">院线新片</span>
+            <span class="rate">8.7</span>
+          </div>
+          <div class="movie-body">
+            <h3>长夜剪辑室</h3>
+            <p>一名剪辑师在通宵加班时发现素材里多出一段不存在的镜头，真相沿着时间码一点点浮现。</p>
+            <div class="meta-row"><span>2026</span><span>悬疑</span><span>118 分钟</span></div>
+            <div class="movie-foot">
+              <button class="mini-btn like-btn" data-count="326"><span aria-hidden="true">♥</span> 赞 <b>326</b></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="剧情" data-keywords="剧情 山海 归途 家庭 现实">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="剧情片山海归途里海边小镇的取景画面" loading="lazy" width="800" height="500">
+            <span class="badge">编辑推荐</span>
+            <span class="rate">9.1</span>
+          </div>
+          <div class="movie-body">
+            <h3>山海归途</h3>
+            <p>父亲把渔船停靠在小镇码头的最后一个夏天，三个孩子必须一起决定这片海还值不值得守。</p>
+            <div class="meta-row"><span>2025</span><span>剧情</span><span>134 分钟</span></div>
+            <div class="movie-foot">
+              <button class="mini-btn like-btn" data-count="512"><span aria-hidden="true">♥</span> 赞 <b>512</b></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="科幻" data-keywords="科幻 轨道 记忆 未来 视效">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=70" alt="科幻片轨道之下的太空轨道与地球弧线画面" loading="lazy" width="800" height="500">
+            <span class="badge">4K 上线</span>
+            <span class="rate">8.4</span>
+          </div>
+          <div class="movie-body">
+            <h3>轨道之下</h3>
+            <p>一座环地球空间站记录着所有人的记忆备份，当其中一份被悄修改，管理员开始怀疑自己。</p>
+            <div class="meta-row"><span>2026</span><span>科幻</span><span>126 分钟</span></div>
+            <div class="movie-foot">
+              <button class="mini-btn like-btn" data-count="274"><span aria-hidden="true">♥</span> 赞 <b>274</b></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="纪录片" data-keywords="纪录片 手艺 剪辑 幕后 真实">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="纪录片手艺之光中电影胶片与剪辑台的工作场景" loading="lazy" width="800" height="500">
+            <span class="badge">口碑之作</span>
+            <span class="rate">9.0</span>
+          </div>
+          <div class="movie-body">
+            <h3>手艺之光</h3>
+            <p>走访十二位电影幕后匠人，从胶片冲洗到拟音录音，记录那些不被银幕记住的手艺。</p>
+            <div class="meta-row"><span>2024</span><span>纪录片</span><span>96 分钟</span></div>
+            <div class="movie-foot">
+              <button class="mini-btn like-btn" data-count="198"><span aria-hidden="true">♥</span> 赞 <b>198</b></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="经典修复" data-keywords="经典修复 黑白 经典 修复 老片">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="经典修复单元中黑白电影放映的银幕光束" loading="lazy" width="800" height="500">
+            <span class="badge">修复上架</span>
+            <span class="rate">9.3</span>
+          </div>
+          <div class="movie-body">
+            <h3>旧城来信</h3>
+            <p>修复自上世纪八十年代的黑白底片，一位邮差穿行旧城，把一封迟到的信送进陌生人手里。</p>
+            <div class="meta-row"><span>1983 / 修复</span><span>经典修复</span><span>102 分钟</span></div>
+            <div class="movie-foot">
+              <button class="mini-btn like-btn" data-count="437"><span aria-hidden="true">♥</span> 赞 <b>437</b></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="movie" data-type="剧情" data-keywords="剧情 片单 青春 成长 校园">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="y8848电影青春成长片单里的校园毕业季画面" loading="lazy" width="800" height="500">
+            <span class="badge">专题片单</span>
+            <span class="rate">8.2</span>
+          </div>
+          <div class="movie-body">
+            <h3>毕业那年夏天</h3>
+            <p>广播站的最后一场节目、没寄出的明信片和一次说走就走的骑行，构成少年时代最长的告别。</p>
+            <div class="meta-row"><span>2025</span><span>剧情</span><span>109 分钟</span></div>
+            <div class="movie-foot">
+              <button class="mini-btn like-btn" data-count="241"><span aria-hidden="true">♥</span> 赞 <b>241</b></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cinema Notes</span>
+        <h2>影讯与深度解析</h2>
+        <p>从片场动态到类型观察，y8848电影编辑团队持续整理值得留意的电影信息，让选片不再依赖运气。</p>
+      </div>
+      <div class="article-layout">
+        <div class="prose">
+          <h3>为什么「片单」比「榜单」更适合普通观众</h3>
+          <p>榜单解决的是「最强」，片单解决的是「此刻」。一个人晚上九点打开 y8848电影，需要的往往不是影史排名，而是一份能被当下状态接住的清单：想放松时找一部节奏舒缓的都市片，想被击中时找一部方言现实主义作品，想和朋友讨论时找一部结构精巧的悬疑片。片单把观看场景提前想到了，决策成本因此大幅下降。</p>
+          <p>在 y8848电影，每份片单都会附上导语与难度标记。所谓难度，指的是观看门槛：是否需要前置知识、是否有大量非线性叙事、是否具备强烈视觉实验。观众可以在筛选器里按类型与关键词组合，把「想看但不敢点」的心理负担降到最低。</p>
+          <h3>经典修复为什么值得在新平台重新上线</h3>
+          <p>很多老片的问题不是内容过时，而是介质老化。胶片划痕、色彩漂移与声音底噪会让年轻观众在十分钟内放弃。y8848电影的经典修复单元采用逐帧除尘与色彩校准流程，并在字幕层面补上年代注释，观众不再需要一边看片一边搜索背景。以《旧城来信》为例，修复后重新上线的暗部细节让夜戏的窗框与雨丝都清晰可辨，这是原拷贝难以提供的观看质感。</p>
+          <p>我们同时保留原始画幅比例，不做过度锐化。对y8848电影来说，修复的目标是让人看清，而不是让画面变新。</p>
+          <h3>悬疑片的叙事节奏正在发生什么变化</h3>
+          <p>近年来悬疑类型逐渐从「信息差」转向「情绪差」：观众未必不知道凶手，而是更在意角色在真相临近时的心理状态。《长夜剪辑室》采用双重时间线，主线推进寻找真相，支线不断回放那些被剪掉的镜头，两条线在最后二十分钟完成对位。这类结构要求平台在画质与音轨上更稳定，因为任何卡顿都会破坏情绪积累。</p>
+          <p>因此在 y8848电影，悬疑类影片会额外标注「建议连续观看」，并提示片中关键段落的时长，方便观众安排完整的观影时间。</p>
+          <h3>纪录片进入大众片库之后</h3>
+          <p>纪录片曾经被视为小众选择，但《手艺之光》上线后连续三周停留在y8848电影热度榜前列。观众对真实细节的兴趣正在上升：他们想看一块胶片怎么被冲洗，想听拟音师如何踩碎一捧树叶。纪录片提供的不只是知识，还有一种「慢下来」的观看节奏，这在信息密度过高的日常里反而成了稀缺品。</p>
+        </div>
+        <aside class="aside-card" aria-label="编辑团队观点">
+          <h3>本期编辑手记</h3>
+          <p>我们相信，好的观影服务不是把所有人推向同一部电影，而是让每个人都更快找到属于自己的那一部。</p>
+          <ul class="aside-list">
+            <li><b>01</b><span>片单导语先讲适用场景，再讲影片亮点</span></li>
+            <li><b>02</b><span>每部影片公开画质规格与字幕语言</span></li>
+            <li><b>03</b><span>修复片保留原始画幅，不做夸张锐化</span></li>
+            <li><b>04</b><span>用户收藏与喜欢数据不对外展示</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Data &amp; Feedback</span>
+        <h2>y8848电影的口碑数据与迭代轨迹</h2>
+        <p>我们用可验证的开源指标衡量体验：加载速度、字幕准确率与片单复用率。以下数据每季度更新一次。</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><b>0.9s</b><span>首屏平均加载</span></div>
+        <div class="stat"><b>99.2%</b><span>字幕时间轴同步率</span></div>
+        <div class="stat"><b>46</b><span>在架主题片单</span></div>
+        <div class="stat"><b>4.8</b><span>用户综合评分</span></div>
+      </div>
+
+      <div class="timeline" style="margin-top:2.6rem">
+        <div class="timeline-item">
+          <span class="t-date">2026年11月</span>
+          <h3>片库筛选升级为实时过滤</h3>
+          <p>输入关键词即可在当前页面即时筛选影片，无需跳转与刷新，移动端同样保持流畅响应。</p>
+        </div>
+        <div class="timeline-item">
+          <span class="t-date">2026年8月</span>
+          <h3>4K 修复专区上线</h3>
+          <p>首批上架十二部经过逐帧校准的经典影片，统一提供原始画幅与导演剪辑版本说明。</p>
+        </div>
+        <div class="timeline-item">
+          <span class="t-date">2026年5月</span>
+          <h3>多端播放进度同步</h3>
+          <p>手机、平板与电脑端观看进度自动同步，暂停位置精确到秒，换设备继续观看不中断。</p>
+        </div>
+        <div class="timeline-item">
+          <span class="t-date">2026年2月</span>
+          <h3>编辑片单体系成型</h3>
+          <p>建立主题片单、演员专题与类型回顾三条内容线，每份片单均配备导语与观看建议。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 y8848电影的常见问题</h2>
+        <p>点击问题即可展开查看解答，涉及账号、画质、字幕与片单更新的说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">y8848电影的片库多久更新一次？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>每周固定上新一次，院线新片通常在档期结束后分阶段上线，经典修复片与纪录片则按月集中上架。片单导语会在更新当天同步撰写完成。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在线观看支持哪些清晰的画质？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>全部影片提供 1080P 起步的清晰度，重点片单与修复专区提供 4K 版本。播放器会根据当前网络自动选择合适码率，也可以手动切换。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">字幕是否提供双语与方言注释？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>外语片提供中英双语字幕，方言影片保留原声并附注释字幕，方便非方言区观众理解语境与俚语。字幕可在播放器内一键切换。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">喜欢与收藏记录会跨设备同步吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>登录账号后，喜欢、收藏与观看进度都会同步到云端，在手机与电脑之间切换时可以继续上次的选片状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向 y8848电影推荐影片或提交反馈？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页脚的反馈入口长期开放，你可以提交片名、版本信息与推荐理由。编辑团队每月集中评估一次，入选影片会进入排期并在片单中注明来源。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>每周一份 y8848电影片单速递</h2>
+          <p>留下邮箱，我们会在每周四晚推送本周上新、修复专区和一份主题片单导语，不做无关通知。</p>
+        </div>
+        <form class="cta-form" id="subForm" novalidate>
+          <label class="skip" for="subEmail">邮箱地址</label>
+          <input id="subEmail" type="email" placeholder="输入你的邮箱地址" autocomplete="email">
+          <button class="btn btn-primary" type="submit">订阅片单</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>y8848电影</h4>
+        <p>专注高清在线观影的电影品牌官网，以人工复核的片单与稳定播放体验，帮助观众更快找到今晚想看的那一部。</p>
+      </div>
+      <div>
+        <h4>片库导航</h4>
+        <ul>
+          <li><a href="#library">全部影片</a></li>
+          <li><a href="#library">院线新片</a></li>
+          <li><a href="#library">经典修复</a></li>
+          <li><a href="#library">纪录片专区</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#curation">选片理念</a></li>
+          <li><a href="#news">影讯解析</a></li>
+          <li><a href="#data">口碑数据</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="#subscribe">订阅每周片单</a></li>
+          <li><a href="#faq">提交影片推荐</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 y8848电影 · 保留所有权利</span>
+      <span>观影请合理安排时间，保持良好作息</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 片库筛选 */
+  var grid = document.getElementById('movieGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.movie'));
+  var note = document.getElementById('resultNote');
+  var search = document.getElementById('movieSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeType = '全部';
+
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    var count = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type');
+      var keys = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var okType = (activeType === '全部') || (type === activeType);
+      var okQuery = (!q) || keys.indexOf(q) !== -1;
+      var show = okType && okQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    var empty = grid.querySelector('.empty');
+    if(count === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '没有找到匹配的影片，换个关键词试试，例如「修复」或「剧情」。';
+        grid.appendChild(empty);
+      }
+    }else if(empty){
+      empty.remove();
+    }
+    var typeLabel = activeType === '全部' ? '全部类型' : activeType;
+    note.textContent = '共 ' + count + ' 部影片，当前筛选：' + typeLabel + (q ? '，关键词「' + search.value.trim() + '」' : '') + '。';
+  }
+
+  search.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-on'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('is-on');
+      chip.setAttribute('aria-pressed','true');
+      activeType = chip.getAttribute('data-type');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var base = parseInt(likeBtn.getAttribute('data-count'), 10);
+      var b = likeBtn.querySelector('b');
+      var liked = likeBtn.classList.toggle('is-liked');
+      b.textContent = liked ? (base + 1) : base;
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('is-saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏，可在账号中心查看' : '已取消收藏');
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var isOpen = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail');
+    var val = email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      showToast('请输入有效的邮箱地址');
+      email.focus();
+      return;
+    }
+    showToast('订阅成功，每周四晚送达片单速递');
+    email.value = '';
+  });
+
+  /* 回到顶部与导航高亮 */
+  var toTop = document.getElementById('toTop');
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = navAnchors.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navAnchors.forEach(function(a){
+      var on = current && a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('is-active', !!on);
+    });
+  }, {passive:true});
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 首屏数字轻微递增 */
+  var nums = [
+    {el: document.getElementById('statMovies'), from: 1100, to: 1268},
+    {el: document.getElementById('statLists'), from: 30, to: 46}
+  ];
+  nums.forEach(function(item){
+    var el = item.el;
+    if(!el) return;
+    var start = performance.now();
+    var dur = 900;
+    function tick(now){
+      var p = Math.min((now - start) / dur, 1);
+      var v = Math.round(item.from + (item.to - item.from) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString('en-US');
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.y8848movie.example/#website",
+      "name": "y8848电影",
+      "url": "https://www.y8848movie.example/",
+      "inLanguage": "zh-CN",
+      "description": "y8848电影是专注高清在线观影的电影品牌官网，汇集院线新片、华语佳作与经典片单。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.y8848movie.example/#library?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.y8848movie.example/#org",
+      "name": "y8848电影",
+      "url": "https://www.y8848movie.example/",
+      "logo": "https://www.y8848movie.example/logo.png",
+      "slogan": "把好电影放在你手边",
+      "description": "以人工复核的片单与稳定播放体验，帮助观众更快找到想看的电影。"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.y8848movie.example/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "y8848电影的片库多久更新一次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每周固定上新一次，院线新片通常在档期结束后分阶段上线，经典修复片与纪录片按月集中上架。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "在线观看支持哪些清晰的画质？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全部影片提供1080P起步清晰度，重点片单与修复专区提供4K版本，播放器可自动或手动切换码率。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "字幕是否提供双语与方言注释？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "外语片提供中英双语字幕，方言影片保留原声并附注释字幕，播放器内可一键切换。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
